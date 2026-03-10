@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alexandre Santos | Engenharia Informática</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121933;
+      --card: rgba(255,255,255,0.06);
+      --text: #f5f7fb;
+      --muted: #b7c0d8;
+      --accent: #55c2ff;
+      --accent-2: #7ef0c2;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 40px rgba(0,0,0,0.35);
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(85,194,255,0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(126,240,194,0.12), transparent 25%),
+        linear-gradient(180deg, #0b1020 0%, #0d1326 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11,16,32,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      padding: 5.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(255,255,255,0.03);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.05;
+      margin: 0 0 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.95rem 1.25rem;
+      border-radius: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08101d;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .hero-card, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 1.5rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .stat {
+      padding: 1rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--accent-2);
+    }
+
+    section {
+      padding: 1rem 0 4rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+
+    .about-grid, .projects-grid, .contact-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .about-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 1.35rem;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    .tags {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(85,194,255,0.12);
+      color: #bfeaff;
+      border: 1px solid rgba(85,194,255,0.18);
+    }
+
+    ul.clean {
+      padding-left: 1.1rem;
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .projects-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#home" class="logo">Alexandre Santos</a>
+        <div class="nav-links">
+          <a href="#about">Sobre</a>
+          <a href="#projects">Projetos</a>
+          <a href="#skills">Competências</a>
+          <a href="#contact">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">Portfólio profissional • GitHub Pages</div>
+          <h1>Estudante de Engenharia Informática com foco em software, sistemas e redes.</h1>
+          <p>
+            Sou Alexandre Santos, estudante da Universidade da Beira Interior. Neste site apresento os meus projetos,
+            competências técnicas e o trabalho que tenho desenvolvido em C, Java, JavaScript, Node.js, SQL e Linux.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Ver projetos</a>
+            <a class="btn btn-secondary" href="#contact">Entrar em contacto</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3>Resumo rápido</h3>
+          <p class="muted">Perfil ideal para estágio ou oportunidade júnior em desenvolvimento de software, backend, sistemas ou redes.</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>5+</strong>
+              <span>Projetos académicos</span>
+            </div>
+            <div class="stat">
+              <strong>UBI</strong>
+              <span>Engenharia Informática</span>
+            </div>
+            <div class="stat">
+              <strong>C • Java</strong>
+              <span>Linguagens principais</span>
+            </div>
+            <div class="stat">
+              <strong>Node.js</strong>
+              <span>Backend e APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">Sobre mim</h2>
+      <p class="section-subtitle">Uma apresentação simples, profissional e moderna.</p>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Percurso</h3>
+          <p class="muted">
+            Estou no 3.º ano de Engenharia Informática e tenho desenvolvido projetos académicos em áreas como
+            sistemas operativos, redes, bases de dados, backend e desenvolvimento de software. Tenho especial interesse
+            por soluções técnicas bem estruturadas e por aprender ferramentas com aplicação real.
+          </p>
+        </div>
+        <div class="card" id="skills">
+          <h3>Competências técnicas</h3>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Java</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Git</span>
+            <span class="tag">Packet Tracer</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projetos</h2>
+      <p class="section-subtitle">Uma seleção de trabalhos académicos com enfoque técnico.</p>
+      <div class="projects-grid">
+        <article class="card">
+          <h3>Sistema de Gestão de Incidentes</h3>
+          <p class="muted">JavaScript / Node.js / MongoDB</p>
+          <ul class="clean">
+            <li>Desenvolvimento de API REST para gestão de incidentes.</li>
+            <li>Autenticação com JSON Web Tokens (JWT).</li>
+            <li>Persistência de dados com MongoDB.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Simulador de Escalonamento</h3>
+          <p class="muted">C</p>
+          <ul class="clean">
+            <li>Implementação de FCFS, SJF, Round Robin, EDF e Rate Monotonic.</li>
+            <li>Cálculo de métricas como turnaround e utilização da CPU.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>SoShell</h3>
+          <p class="muted">C / Linux</p>
+          <ul class="clean">
+            <li>Shell Unix simplificada com comandos, pipes e redirecionamento.</li>
+            <li>Gestão de processos em ambiente Linux.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Sistema de Gestão de Loja</h3>
+          <p class="muted">Java</p>
+          <ul class="clean">
+            <li>Aplicação em consola para gestão de produtos e vendas.</li>
+            <li>Emissão de faturas e cálculo de estatísticas.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Simulação de Rede da UBI</h3>
+          <p class="muted">Cisco Packet Tracer</p>
+          <ul class="clean">
+            <li>Modelação de uma rede inspirada na infraestrutura universitária.</li>
+            <li>Configuração de routers, switches e conectividade.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3>Projeto de Base de Dados</h3>
+          <p class="muted">SQL</p>
+          <ul class="clean">
+            <li>Criação de base de dados relacional e consultas SQL.</li>
+            <li>Manipulação e consulta de dados com joins e operações comuns.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-subtitle">Deixa aqui as tuas ligações reais antes de publicar.</p>
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Email</h3>
+          <p class="muted">alex.minhotosantos@gmail.com</p>
+        </div>
+        <div class="card">
+          <h3>GitHub</h3>
+          <p class="muted">github.com/teu-utilizador</p>
+        </div>
+        <div class="card">
+          <h3>Localização</h3>
+          <p class="muted">Covilhã, Portugal</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Alexandre Santos. Portfólio pessoal hospedado com GitHub Pages.
+    </div>
+  </footer>
+</body>
+</html>
